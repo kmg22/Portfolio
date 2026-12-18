@@ -1,0 +1,222 @@
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  height: var(--head);
+  color: #f7f8ff;
+  background: linear-gradient(108deg, #0b0f16, #101a2c);
+  border-bottom: 1px solid #ffffff17;
+}
+
+.read-line {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: linear-gradient(90deg, #296cde, #99caff);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: 0 50%;
+}
+
+.masthead .rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.masthead nav {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(24px, 3.7vw, 46px);
+  height: 100%;
+  font-size: 15px;
+  font-weight: 500;
+  color: #c6cfdd;
+}
+
+.masthead a {
+  min-height: 44px;
+}
+
+.name {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+.masthead nav :is(a:hover, a[aria-current]), .project-nav:is(:hover, :focus-within, :has([aria-current])) {
+  color: #fff;
+}
+
+.masthead nav > :is(a, .project-nav) {
+  position: relative;
+}
+
+.masthead nav > :is(a[aria-current], .project-nav:has([aria-current])):before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  position: absolute;
+  top: calc(50% - 2.5px);
+  left: -11px;
+  background: #75abff;
+}
+
+.project-nav {
+  display: flex;
+  align-items: stretch;
+  margin-right: -9px;
+}
+
+.project-toggle {
+  appearance: none;
+  padding: 0 7px 0 3px;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 44px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.project-toggle span {
+  display: none;
+}
+
+.project-toggle svg {
+  width: 15px;
+  height: 15px;
+  transition: transform .22s var(--ease);
+}
+
+.project-toggle[aria-expanded=true] svg {
+  transform: rotate(180deg);
+}
+
+#project-links {
+  position: absolute;
+  top: calc(100% - 3px);
+  left: -18px;
+  width: 201px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid #31405a;
+  background: #121d31;
+  box-shadow: 0 12px 28px #060d1c38;
+  max-height: calc(100dvh - var(--head) - 8px);
+  overflow-y: auto;
+}
+
+#project-links:not([hidden]) {
+  display: grid;
+}
+
+#project-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: #e3eaf5;
+  min-height: 39px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  justify-content: space-between;
+}
+
+#project-links a svg {
+  color: #91b6ec;
+  width: 15px;
+  height: 15px;
+  transition: transform .18s;
+}
+
+#project-links a:last-child {
+  margin-top: 4px;
+  color: #adccfb;
+}
+
+#project-links a:is(:hover, :focus-visible) {
+  color: #fff;
+  background: #20385e;
+}
+
+#project-links a:is(:hover, :focus-visible) svg {
+  transform: translateY(2px);
+}
+
+@media (max-width: 700px) {
+  .masthead nav {
+    gap: 3.4vw;
+  }
+
+  .masthead nav {
+    font-size: 14px;
+  }
+
+  .masthead nav > :is(a[aria-current], .project-nav:has([aria-current])):before {
+    left: calc(50% - 2px);
+    top: auto;
+    bottom: 5px;
+  }
+
+  .project-nav {
+    margin-right: 0;
+  }
+
+  .project-nav > a {
+    display: none;
+  }
+
+  .project-toggle {
+    padding: 0;
+  }
+
+  .project-toggle span {
+    display: inline;
+  }
+
+  #project-links a {
+    min-height: 44px;
+  }
+
+  #project-links {
+    left: -14px;
+  }
+
+  .name {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .masthead nav {
+    gap: 2.7vw;
+  }
+
+  .name {
+    font-size: var(--body);
+  }
+}
+
+@media (pointer: coarse) {
+  #project-links a {
+    min-height: 44px;
+  }
+
+  .project-nav > a {
+    display: none;
+  }
+
+  .project-toggle span {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #project-links:not([hidden]) {
+    animation: expand .18s var(--ease);
+  }
+}
