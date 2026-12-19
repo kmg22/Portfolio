@@ -168,8 +168,10 @@
 }
 
 .benchmark div {
-  display: grid;
-  gap: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
 }
 
 .benchmark div + div {
@@ -178,6 +180,7 @@
 }
 
 .benchmark b {
+  flex-basis: 100%;
   font-weight: 500;
   font-size: 15px;
 }
@@ -201,6 +204,24 @@
   font-size: 24px;
   line-height: 1.4;
   letter-spacing: -.02em;
+}
+
+.benchmark small {
+  color: var(--accent-color);
+  font-size: var(--note);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px), (min-width: 701px) and (max-width: 880px) {
+  .benchmark b {
+    flex-basis: auto;
+  }
+
+  .benchmark span {
+    order: 1;
+    flex-basis: 100%;
+  }
 }
 
 .chapter details {

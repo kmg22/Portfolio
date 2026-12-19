@@ -123,15 +123,26 @@ function PhotoConsistency() {
 }
 
 function LoadingTime() {
+  const timeReduction = "89.52%";
+  const transferReduction = "98.64%";
+
   return (
     <section id="speed" className="chapter">
-      <h3>피드 이미지 로딩 시간 89.52% 단축</h3>
+      <h3>피드 이미지 로딩 시간 {timeReduction}&nbsp;단축</h3>
       <p>프론트엔드 팀과 함께 썸네일 요청 시 원본 사진이 전송되는 문제를 확인했습니다.
-        <span>화면별 이미지 프리셋을 정의하고 Cloudflare&nbsp;Workers로 사진을 변환해 전송량을 98.64%&nbsp;줄였습니다.</span></p>
+        <span>화면별 이미지 프리셋을 정의하고 Cloudflare&nbsp;Workers로 사진을 변환해 전송량을 {transferReduction}&nbsp;줄였습니다.</span></p>
       <figure className="benchmark">
         <figcaption>동일한 피드에서 측정한 평균값</figcaption>
-        <div><b>이미지 로딩 시간</b><span>994.2 ms <i>→</i> <strong>104.2 ms</strong></span></div>
-        <div><b>이미지 전송량</b><span>24,981 KB <i>→</i> <strong>340 KB</strong></span></div>
+        <div>
+          <b>이미지 로딩 시간</b>
+          <span>994.2 ms <i>→</i> <strong>104.2 ms</strong></span>
+          <small>{timeReduction} 단축</small>
+        </div>
+        <div>
+          <b>이미지 전송량</b>
+          <span>24,981 KB <i>→</i> <strong>340 KB</strong></span>
+          <small>{transferReduction} 감소</small>
+        </div>
       </figure>
     </section>
   );

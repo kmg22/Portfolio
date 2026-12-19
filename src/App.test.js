@@ -6,7 +6,7 @@ test("all navigation links point to mounted sections", () => {
   const { container } = render(<App />);
   const nav = within(screen.getByRole("navigation"));
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Backend Engineer.");
-  expect(screen.getByText(/비용과 운영 환경을 고려해/)).toHaveTextContent("김민경");
+  expect(screen.getByText("비용과 안정성을 함께 고려하는 백엔드 개발자 김민경입니다.")).toBeVisible();
   expect(nav.getAllByRole("link").map(link => link.hash)).toEqual([
     "#projects", "#archive", "#career", "#contact",
   ]);
@@ -27,7 +27,9 @@ test("Tikitak links to both technical details and shows the measured loading imp
   expect(container.querySelector(".directory a")).toHaveAttribute("href", "#tikitak");
   expect(project.querySelector(".facts")).toHaveTextContent("iOS · Android 출시");
   expect(project.querySelector(".project-skills").children).toHaveLength(3);
-  expect(project.querySelector("#speed")).toHaveTextContent("89.52%");
+  const benchmark = within(project.querySelector("#speed figure"));
+  expect(benchmark.getByText("이미지 로딩 시간").parentElement).toHaveTextContent("89.52% 단축");
+  expect(benchmark.getByText("이미지 전송량").parentElement).toHaveTextContent("98.64% 감소");
   fireEvent.click(within(project).getByText("Outbox를 이용한 파일 삭제와 재시도"));
   fireEvent.click(within(project).getByText("업로드 검증과 DB 잠금 범위"));
   expect(project.querySelector("#outbox[open] table")).toHaveTextContent("30분마다");

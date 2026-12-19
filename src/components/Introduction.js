@@ -19,7 +19,7 @@ export default function Introduction({ projects }) {
       <div className="rail lead">
         <h1>Backend Engineer<span>.</span></h1>
         <p>
-          비용과 운영 환경을 고려해, 안정적인 서비스를 설계하는 백엔드 개발자 김민경 입니다.<br />
+          <strong>비용과 안정성을 함께 고려하는 백엔드 개발자 김민경입니다.</strong><br />
           실서비스의 성능 병목을 해결하고, 반복되는 배포와 장애 분석 과정을 자동화했습니다.
         </p>
       </div>
