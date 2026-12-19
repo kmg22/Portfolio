@@ -2,7 +2,7 @@
 
 [kmg22.me](https://kmg22.me/) · [Velog](https://velog.io/@kmg22/about) · [mingK22dev@gmail.com](mailto:mingK22dev@gmail.com)
 
-![포트폴리오 v2 첫 화면](./Images/readme-img1.png)
+![포트폴리오 v2 첫 화면](./Images/portfolio-v2.png)
 
 ## About Me
 
