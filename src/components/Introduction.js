@@ -29,6 +29,7 @@ export default function Introduction({ projects }) {
             <small>{number}</small>{name}<Arrow />
           </a>
         ))}
+        <a href="#more-projects">그 외 프로젝트<Arrow /></a>
       </div>
     </div>
   );

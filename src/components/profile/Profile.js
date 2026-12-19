@@ -1,4 +1,5 @@
 import { Arrow, TechIcon } from "../Icons";
+import openLinkedDetails from "../openLinkedDetails";
 import profile from "./profile.json";
 import schoolLogo from "./ssu.png";
 import "./Profile.css";
@@ -54,7 +55,7 @@ function Awards({ projectIds }) {
         const linked = projectIds.has(id);
         const Row = linked ? "a" : "div";
         return (
-          <Row key={id} className="award" href={linked ? "#" + id : undefined}>
+          <Row key={id} className="award" href={linked ? "#" + id : undefined} onClick={linked ? openLinkedDetails : undefined}>
             <time dateTime={date.replace(".", "-")}>{date}</time>
             <strong>{prize}</strong>
             <span>{event}</span>
@@ -76,7 +77,7 @@ function Activities({ projectIds }) {
           <p><b>{name}</b>{role}</p>
           <span className="related">
             {Object.entries(projects).map(([id, label]) => projectIds.has(id)
-              ? <a key={id} href={"#" + id}>{label}<Arrow /></a>
+              ? <a key={id} href={"#" + id} onClick={openLinkedDetails}>{label}<Arrow /></a>
               : <span key={id}>{label}</span>
             )}
           </span>

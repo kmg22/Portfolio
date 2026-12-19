@@ -106,8 +106,31 @@ test("home server monitoring keeps external availability checks independent of t
   expect(map.querySelector(".monitor-external")).not.toHaveTextContent("RabbitMQ");
 });
 
+test("other projects include the NoBoss repository, Wadadak cluster design and package hallucination study", () => {
+  const { container } = render(<App />);
+  const other = container.querySelector("#more-projects");
+  expect(other.querySelectorAll("details")).toHaveLength(8);
+  expect(other.querySelector("#noboss a")).toHaveAttribute("href", "https://github.com/SSU-UNITHON-2026/NoBoss-BE");
+  expect(other.querySelector('#wadadak a[href="#spec"]')).toBeNull();
+  expect(other.querySelector("#wadadak")).toHaveTextContent(/Tailscale VPN.*k3s.*다른 노드/);
+  expect(other.querySelector("#llm-check summary")).toHaveTextContent("패키지 환각");
+  expect(other.querySelector("#llm-check img")).toHaveAttribute("width", "1408");
+});
+
+test("project descriptions introduce the service or simulation before the implementation", () => {
+  const { container } = render(<App />);
+  const introduction = id => container.querySelector("#" + id + " p").textContent.split("\n")[0];
+  expect(introduction("checktime")).toMatch(/서버 시각/);
+  expect(introduction("insea")).toMatch(/낚시터.*물때/);
+  expect(introduction("v2x")).toMatch(/긴급차량.*통신.*시뮬레이션/);
+  expect(container.querySelector("#v2x p")).toHaveTextContent(/도로망.*시나리오.*SUMO.*Veins/);
+  expect(introduction("upc")).toMatch(/컴퓨터 부품.*검색.*추천/);
+  expect(container.querySelector("#upc p")).toHaveTextContent(/사용자 기반 협업 필터링.*TF-IDF.*KNN.*찜 목록/);
+  expect(introduction("sign-language")).toMatch(/손동작.*텍스트.*번역/);
+});
+
 test("the profile lists qualifications and links awards and activities to available projects", () => {
-  render(<App />);
+  const { container } = render(<App />);
   const profile = within(screen.getByRole("region", { name: "프로필" }));
   expect(profile.getByText(/국가우수장학금/)).toBeVisible();
   expect(profile.getByText("TOPCIT")).toHaveTextContent("Level 3");
@@ -115,6 +138,8 @@ test("the profile lists qualifications and links awards and activities to availa
   expect(profile.getAllByRole("link", { name: /Tikitak/ })).toHaveLength(2);
   expect(profile.getByRole("link", { name: /LG닷컴 제품 탐색/ })).toHaveAttribute("href", "#lge");
   expect(profile.getAllByRole("link", { name: /홈서버/ })).toHaveLength(2);
+  fireEvent.click(profile.getByRole("link", { name: /수어 번역기/ }));
+  expect(container.querySelector("#sign-language")).toHaveAttribute("open");
 });
 
 test("the shortcuts follow mounted projects and close on Escape", () => {

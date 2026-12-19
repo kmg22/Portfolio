@@ -1,6 +1,6 @@
 import Navbar from "./components/Navbar";
 import Introduction from "./components/Introduction";
-import Projects, { projects } from "./components/projects/Projects";
+import Projects, { allProjects, projects } from "./components/projects/Projects";
 import DevelopmentRecords from "./components/records/DevelopmentRecords";
 import Profile from "./components/profile/Profile";
 import Footer from "./components/Footer";
@@ -15,7 +15,7 @@ export default function App() {
         <Introduction projects={projects} />
         <Projects />
         <DevelopmentRecords />
-        <Profile projects={projects} />
+        <Profile projects={allProjects} />
       </main>
       <Footer />
     </div>

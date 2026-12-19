@@ -4,6 +4,8 @@ import LgElectronics from "./LgElectronics";
 import lgLogo from "./lg-symbol.jpg";
 import HomeServer from "./HomeServer";
 import serverLogo from "./server.svg";
+import { OtherProjects, otherProjects } from "./OtherProjects";
+import ProjectSkills from "./ProjectSkills";
 import "./Projects.css";
 
 export const projects = [
@@ -57,15 +59,15 @@ export const projects = [
   },
 ];
 
+export const allProjects = [...projects, ...otherProjects];
+
 function ProjectIntro({ number, category, logo, name, skills, description, facts }) {
   return (
     <div className="project-intro">
       <div>
         <div className="topline"><span>{number}</span>{category}</div>
         <h2><img className="project-mark" src={logo} alt="" />{name}</h2>
-        <ul className="project-skills" aria-label="주요 역량">
-          {skills.map(skill => <li key={skill}><span aria-hidden="true">#</span>{skill}</li>)}
-        </ul>
+        <ProjectSkills skills={skills} />
         <p className="abstract">{description}</p>
       </div>
       <dl className="facts">
@@ -88,6 +90,7 @@ export default function Projects() {
           </div>
         </article>
       ))}
+      <OtherProjects />
     </section>
   );
 }
