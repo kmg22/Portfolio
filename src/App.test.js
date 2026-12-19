@@ -36,6 +36,49 @@ test("Tikitak links to both technical details and shows the measured loading imp
   expect(project.querySelector("#upload-lock[open]")).toHaveTextContent("FOR NO KEY UPDATE");
 });
 
+test("LG presents architecture, customer research and AI failure handling in order", () => {
+  const { container } = render(<App />);
+  const project = container.querySelector("#lge");
+  const lg = within(project);
+  expect(project.querySelector(".abstract")).toHaveTextContent(
+    "LG닷컴의 제품 탐색 경험을 개선하는 기업 협력 과제 수행. 제품 사양과 구매 후기를 요약하는 AI API를 개발하고, 하이브리드 인프라를 설계했습니다."
+  );
+  expect(project.querySelector(".facts")).toHaveTextContent("기업협력 프로젝트 Best of the Best Award (대상)");
+  expect(project.querySelector('a[href="#spec"]')).toBeNull();
+  expect(lg.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/kusitms-lge-com/kusitms-lge-be");
+  expect(lg.getAllByRole("heading", { level: 3 }).map(heading => heading.textContent)).toEqual([
+    "서비스 아키텍처", "고객 관점의 문제 정의", "AI 요약 API 분리와 장애 대응",
+  ]);
+  expect(project.querySelector("#lge-architecture")).toHaveTextContent("월 비용을 약 30% 줄였습니다.");
+  const insights = lg.getByRole("list", { name: "매장 인터뷰 분석" });
+  expect(within(insights).getAllByRole("listitem")).toHaveLength(3);
+  const collaboration = project.querySelector("#lge-research .comparison-design");
+  expect(collaboration).toHaveTextContent("소통 채널");
+  expect(collaboration).toHaveTextContent("Figma");
+});
+
+test("LG shows one product comparison screenshot at its original resolution", () => {
+  const { container } = render(<App />);
+  const section = container.querySelector("#lge-research");
+  expect(container.querySelectorAll("#lge .view-proof")).toHaveLength(2);
+  expect(container.querySelector("#lge-summary .view-proof")).toBeNull();
+  const image = within(section).getByRole("button", { name: /제품 비교 프로토타입/ }).querySelector("img");
+  expect(image).toHaveAttribute("width", "1080");
+  expect(image).toHaveAttribute("height", "592");
+  expect(section.querySelector("dialog")).toHaveAttribute("data-zoom", "original");
+  expect(section.querySelector("dialog img").src).toBe(image.src);
+});
+
+test("LG explains the delayed product display and the outcome of separating AI summaries", () => {
+  const { container } = render(<App />);
+  const summary = container.querySelector("#lge-summary");
+  expect(summary).toHaveTextContent(/늦게 표시되는 문제.*별도 API로 분리/);
+  expect(summary).toHaveTextContent("구매 후기 원문은 바로 확인");
+  expect(summary).toHaveTextContent("Fallback");
+  expect(summary).toHaveTextContent("TTL 캐시와 동시 요청 제어");
+  expect(summary.querySelector("details")).toBeNull();
+});
+
 test("the profile lists qualifications and links awards and activities to available projects", () => {
   render(<App />);
   const profile = within(screen.getByRole("region", { name: "프로필" }));
@@ -43,7 +86,7 @@ test("the profile lists qualifications and links awards and activities to availa
   expect(profile.getByText("TOPCIT")).toHaveTextContent("Level 3");
   expect(profile.getAllByRole("listitem")).toHaveLength(12);
   expect(profile.getAllByRole("link", { name: /Tikitak/ })).toHaveLength(2);
-  expect(profile.getByText("LG닷컴 제품 탐색")).toBeVisible();
+  expect(profile.getByRole("link", { name: /LG닷컴 제품 탐색/ })).toHaveAttribute("href", "#lge");
 });
 
 test("the shortcuts follow mounted projects and close on Escape", () => {

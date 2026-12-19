@@ -1,5 +1,7 @@
 import Tikitak from "./Tikitak";
 import tikitakLogo from "./tikitak-logo.webp";
+import LgElectronics from "./LgElectronics";
+import lgLogo from "./lg-symbol.jpg";
 import "./Projects.css";
 
 export const projects = [
@@ -18,6 +20,22 @@ export const projects = [
       수상: "KUSITMS 밋업 우수상",
     },
     Details: Tikitak,
+  },
+  {
+    id: "lge",
+    name: "LG전자 × KUSITMS",
+    number: "02",
+    category: "LG닷컴 제품 탐색 개선",
+    logo: lgLogo,
+    skills: ["고객중심사고", "직군간협업", "비용최적화"],
+    description: "LG닷컴의 제품 탐색 경험을 개선하는 기업 협력 과제 수행.\n제품 사양과 구매 후기를 요약하는 AI\u00a0API를\u00a0개발하고, 하이브리드\u00a0인프라를\u00a0설계했습니다.",
+    facts: {
+      기간: "2026.02 – 2026.03",
+      역할: "백엔드 파트 리더 · 8인 팀",
+      결과: "프로토타입 시연",
+      수상: "기업협력 프로젝트\nBest of the Best Award (대상)",
+    },
+    Details: LgElectronics,
   },
 ];
 

@@ -1,0 +1,139 @@
+#lge {
+  background: linear-gradient(125deg, #e7ecf4 0%, #f0f3f8 55%, #e4ebf6 100%);
+}
+
+#lge .project-mark {
+  border-radius: 50%;
+}
+
+#lge .abstract {
+  max-width: none;
+}
+
+#lge .abstract,
+#lge h3 {
+  text-wrap: balance;
+}
+
+#lge .facts dd {
+  white-space: pre-line;
+}
+
+#lge-architecture .view-proof {
+  padding: 12px;
+}
+
+#lge-architecture strong {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.deployment-steps {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+#lge .chapter > p {
+  max-width: none;
+}
+
+#lge .chapter > p > span {
+  display: block;
+  text-wrap: balance;
+}
+
+.summary-strategies {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 5%;
+  margin-top: 24px;
+}
+
+#lge .chapter h4 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.summary-strategies p {
+  margin-top: 6px;
+}
+
+.customer-insights {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 24px;
+  padding: clamp(20px, 2.6vw, 28px) 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.customer-insights li {
+  padding-inline: clamp(16px, 2.4vw, 28px);
+}
+
+.customer-insights li + li {
+  border-left: 1px solid var(--line);
+}
+
+.customer-insights small {
+  color: var(--accent-color);
+  font-size: var(--note);
+  font-weight: 500;
+}
+
+.customer-insights b {
+  display: block;
+  margin-block: 8px 5px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.customer-insights span {
+  display: block;
+  font-size: var(--note);
+  color: var(--sub);
+  text-wrap: balance;
+}
+
+.comparison-design {
+  margin-top: 30px;
+  --visual-max: 740px;
+}
+
+@media (min-width: 961px) {
+  .illustrated.comparison-design {
+    grid-template-columns: 58% minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  #lge .chapter > p > span + span {
+    margin-top: 6px;
+  }
+
+  .summary-strategies {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-insights {
+    grid-template-columns: 1fr;
+    padding: 0 20px;
+  }
+
+  .customer-insights li {
+    padding: 16px 0;
+  }
+
+  .customer-insights li + li {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .customer-insights b {
+    margin-block: 3px;
+  }
+}
