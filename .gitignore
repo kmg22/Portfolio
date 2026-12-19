@@ -11,6 +11,9 @@
 # production
 /build
 
+# Local portfolio drafts, source captures and standalone preview
+/work/
+
 # misc
 .DS_Store
 .env
