@@ -19,7 +19,7 @@ function Record({ id, category, title, illustrated, children }) {
 export default function DevelopmentRecords() {
   return (
     <section id="archive" className="rail block" aria-labelledby="archive-title">
-      <h1 id="archive-title">개발 기록</h1>
+      <h2 id="archive-title">개발 방식</h2>
       <Record id="spec" category="API 명세" title="공통 요청·응답 규칙 수립" illustrated>
         <div>
           <p>요청 항목별로 자료형과 필수 여부를 명시하고, 성공·오류 응답 형식을 통일했습니다. 프론트엔드에서는 화면마다 응답 처리 로직을 새로 작성할 필요 없이 공통 로직을 재사용할 수 있습니다.</p>
@@ -55,7 +55,7 @@ export default function DevelopmentRecords() {
         </div>
       </Record>
 
-      <Record id="terraform" category="Terraform" title="인프라 코드화(IaC) 및 변경 이력 관리">
+      <Record id="terraform" category="인프라 관리" title="Terraform 기반 IaC 및 변경 이력 추적">
         <p>Cloudflare의 DNS 레코드와 R2 버킷을 Terraform 코드로 정의해 동일한 구성을 재현할 수 있도록 했습니다. 인프라 설정은 Git으로 버전 관리하며, 커밋별 변경 내용과 Terraform 실행 이력을 대조해 어떤 변경이 언제 적용됐는지 확인합니다.</p>
         <Screenshot {...screenshots.terraform} />
       </Record>

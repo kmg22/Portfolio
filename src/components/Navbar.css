@@ -133,7 +133,7 @@
   transition: transform .18s;
 }
 
-#project-links a:last-child {
+#project-links a[href="#more-projects"] {
   margin-top: 4px;
   color: #adccfb;
 }

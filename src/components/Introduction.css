@@ -1,0 +1,136 @@
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: #f8faff;
+  background: linear-gradient(110deg, #0b0f16 0%, #141c2b 54%, #101829 100%);
+}
+
+.cover:before {
+  content: "";
+  position: absolute;
+  inset: -25% -12%;
+  z-index: -2;
+  background: radial-gradient(ellipse 42% 21% at 83% 51%, #bfd6f09c 0%, #769bd541 46%, transparent 85%),
+    radial-gradient(ellipse 52% 40% at 87% 60%, var(--accent-color) 0%, #133d89b5 49%, transparent 92%),
+    radial-gradient(ellipse 59% 36% at 68% 69%, #607da966 0%, transparent 90%);
+  transform: translate3d(0, var(--glow-y, 0px), 0) rotate(-19deg);
+}
+
+.cover:after {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(95deg, #0d1016 0%, #10151ea8 33%, #11182621 70%, #141d2e05 100%),
+    linear-gradient(180deg, #0d121b5e, transparent 35%, transparent 61%, #08101fbc);
+}
+
+.lead {
+  padding-block: clamp(56px, 7.2vw, 92px) clamp(46px, 6.4vw, 78px);
+}
+
+.lead h1 {
+  font-size: clamp(40px, 7.2vw, 76px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  margin-left: -.04em;
+  color: #f6f9ff;
+}
+
+.lead h1 span {
+  color: #8cbdff;
+}
+
+.lead p {
+  margin-top: 20px;
+  font-size: 18px;
+  line-height: 1.65;
+  color: #d8e0ed;
+  text-wrap: balance;
+}
+
+.directory {
+  border-top: 1px solid #ffffff3d;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 36px;
+  padding-block: 14px;
+}
+
+.directory a {
+  gap: 14px;
+  min-height: 44px;
+  font-weight: 500;
+  font-size: 17px;
+  color: #f7f9ff;
+}
+
+.directory small {
+  font-size: var(--note);
+  font-weight: 500;
+  color: #9dc4ff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.directory svg {
+  width: 1em;
+  color: #b1c1d8;
+  transition: transform .2s;
+}
+
+.directory a:hover {
+  color: #a3c7ff;
+}
+
+.directory a:hover svg {
+  transform: translateY(3px);
+}
+
+@media (max-width: 900px) {
+  .lead p {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 700px) {
+  .lead {
+    padding-block: 48px 40px;
+  }
+
+  .lead h1 {
+    font-size: 9.8vw;
+  }
+
+  .lead p {
+    font-size: var(--body);
+  }
+
+  .directory {
+    padding-block: 10px;
+  }
+
+  .directory a {
+    font-size: var(--body);
+  }
+}
+
+@media (max-width: 520px) {
+  .cover:before {
+    inset: -14% -27%;
+    opacity: .88;
+  }
+
+  .cover:after {
+    background: linear-gradient(100deg, #0d1016f7, #0d131ea6 51%, #0d131e14), linear-gradient(0deg, #091120a6, transparent 42%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover:before {
+    --glow-y: 0px;
+  }
+}

@@ -1,0 +1,548 @@
+.bio {
+  background: linear-gradient(125deg, #e7ecf4 0%, #f0f3f8 55%, #e4ebf6 100%);
+}
+
+#career time {
+  font-size: var(--note);
+  color: var(--muted);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#career {
+  --profile-gap: clamp(24px, 3.2vw, 36px);
+  --row-padding: clamp(10px, 1vw, 12px);
+  padding-bottom: clamp(32px, 4.4vw, 52px);
+}
+
+#career h3 {
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid #26374c;
+  letter-spacing: -.025em;
+}
+
+.school {
+  margin-top: 28px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #d4dce8;
+  --school-gutter: clamp(24px, 3.2vw, 36px);
+}
+
+.education {
+  padding: var(--school-gutter);
+  display: grid;
+  grid-template-columns: 1fr 34%;
+  align-items: center;
+  gap: 20px;
+}
+
+.degree img {
+  display: block;
+  width: 172px;
+  height: auto;
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+
+#career .degree h3 {
+  border: 0;
+  padding: 0;
+  font-size: 20px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+}
+
+.degree h3 span {
+  font-size: var(--body);
+  font-weight: 500;
+  color: var(--sub);
+  letter-spacing: -.014em;
+}
+
+.degree h3 span:before {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: .8em;
+  margin-right: 14px;
+  background: var(--line);
+}
+
+.degree p {
+  font-size: 15px;
+  margin-top: 4px;
+  line-height: 1.55;
+}
+
+.degree p span {
+  display: inline-block;
+}
+
+.grades {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 10px 0 10px 3vw;
+  border-left: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+.grades dt {
+  font-size: var(--note);
+  color: var(--muted);
+}
+
+.grades dd {
+  font-size: 15px;
+  color: var(--muted);
+  white-space: nowrap;
+  margin-top: 4px;
+}
+
+.grades b {
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  color: var(--ink);
+  font-variant-numeric: normal;
+}
+
+.grades div:first-child b {
+  color: var(--accent-color);
+}
+
+.scholarship {
+  display: grid;
+  grid-template-columns: 24px auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: var(--row-padding) var(--school-gutter);
+  border-radius: 0 0 11px 11px;
+  border-top: 1px solid #d8e3f6;
+  background: linear-gradient(108deg, #e9f1ff, #f4f8ff);
+  color: var(--accent-color);
+}
+
+.scholarship svg {
+  height: 24px;
+  width: 24px;
+  stroke-width: 1.65;
+}
+
+.scholarship strong {
+  font-size: 17px;
+  letter-spacing: -.02em;
+}
+
+.scholarship span {
+  font-size: var(--note);
+  color: var(--sub);
+}
+
+.tech-stack {
+  margin-top: var(--profile-gap);
+}
+
+#career .tech-stack h3 {
+  border: 0;
+  padding-bottom: 14px;
+}
+
+.tech-stack ul {
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+  justify-content: start;
+  gap: 8px;
+  list-style: none;
+}
+
+.tech-stack li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: #fff;
+  border: 1px solid #d7dfe9;
+  border-radius: 2px;
+  color: #324157;
+  font-size: var(--note);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.tech-stack .brand-icon {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 980px) {
+  .tech-stack ul {
+    grid-template-columns: repeat(4, auto);
+  }
+}
+
+@media (max-width: 680px) {
+  .tech-stack ul {
+    grid-template-columns: repeat(3, auto);
+  }
+
+  .tech-stack li {
+    padding: 7px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tech-stack ul {
+    grid-template-columns: repeat(2, auto);
+    justify-content: stretch;
+  }
+}
+
+#awards {
+  padding-top: var(--profile-gap);
+}
+
+#awards .award {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 13% 14% 1fr auto;
+  gap: 1.3vw;
+  align-items: center;
+  min-height: 48px;
+  padding: var(--row-padding) 0;
+  border-bottom: 1px solid #cdd5e0;
+}
+
+#awards strong {
+  font: 600 17px/24px var(--text);
+  color: var(--accent-color);
+  letter-spacing: -.014em;
+  white-space: nowrap;
+}
+
+#awards .award span {
+  font-size: var(--body);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+#awards b {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--note);
+  font-weight: 500;
+  color: var(--accent-color);
+}
+
+#awards div.award b, .related > span {
+  color: var(--sub);
+}
+
+#awards b svg {
+  transform: rotate(180deg);
+  width: 1.05em;
+  transition: transform .38s var(--ease);
+}
+
+#awards a:is(:hover, :focus-visible) {
+  color: var(--accent-color);
+}
+
+#awards a:is(:hover, :focus-visible) svg {
+  transform: rotate(180deg) translateY(4px);
+}
+
+#awards a:is(:hover, :focus-visible) b {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.activity, .credentials {
+  margin-top: var(--profile-gap);
+}
+
+.activity div {
+  display: grid;
+  grid-template-columns: 22% 1fr auto;
+  gap: 1.3vw;
+  padding-block: var(--row-padding);
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+}
+
+.activity p {
+  font-size: var(--note);
+  line-height: 1.62;
+  color: var(--sub);
+}
+
+.activity b {
+  display: block;
+  font-size: var(--body);
+  font-weight: 500;
+  margin-bottom: 3px;
+  color: var(--ink);
+}
+
+.related {
+  display: flex;
+  align-items: center;
+  font-size: var(--note);
+  font-weight: 500;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+
+.related:empty {
+  display: none;
+}
+
+.related a {
+  color: var(--accent-color);
+  gap: 6px;
+  min-height: 44px;
+}
+
+.related a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.related svg {
+  transform: rotate(180deg);
+  width: 1em;
+}
+
+.credentials {
+  display: grid;
+  gap: 5vw;
+  grid-template-columns: 1fr 1fr;
+}
+
+.credentials div {
+  display: flex;
+  gap: 7px;
+  justify-content: space-between;
+  padding: var(--row-padding) 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.credentials b {
+  font-size: var(--body);
+  font-weight: 500;
+}
+
+.credentials em {
+  font-style: normal;
+  color: var(--accent-color);
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .activity div {
+    grid-template-columns: 26% 1fr auto;
+  }
+
+  .education {
+    grid-template-columns: 1fr 36%;
+    gap: 16px;
+  }
+
+  .grades {
+    gap: 10px;
+    padding-left: 2.4vw;
+  }
+
+  .grades b {
+    font-size: 26px;
+  }
+
+  .grades dd {
+    font-size: var(--note);
+  }
+
+  .related {
+    flex-direction: column;
+  }
+
+  .related a {
+    justify-content: flex-end;
+  }
+
+  #awards .award {
+    grid-template-columns: 12% 13% 1fr auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .school {
+    margin-top: 22px;
+    --school-gutter: 22px;
+  }
+
+  .education {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .degree img {
+    width: 156px;
+  }
+
+  #career .degree h3 {
+    font-size: 18px;
+  }
+
+  .grades {
+    border-left: none;
+    border-top: 1px solid var(--line);
+    padding: 16px 0 0;
+    gap: 18px;
+  }
+
+  .grades dd {
+    margin-top: 2px;
+  }
+
+  .grades div + div {
+    border-left: 1px solid var(--line);
+    padding-left: 24px;
+  }
+
+  .scholarship {
+    grid-template-columns: 22px 1fr auto;
+    gap: 3px 9px;
+  }
+
+  .scholarship svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .scholarship strong {
+    grid-column: 2/-1;
+    font-size: var(--body);
+  }
+
+  .scholarship span {
+    grid-column: 2;
+  }
+
+  .related {
+    flex-direction: row;
+    gap: 0 22px;
+    margin-bottom: -6px;
+  }
+
+  #awards .award {
+    grid-template-columns: 1fr auto;
+    gap: 4px 10px;
+  }
+
+  #awards time {
+    grid-area: 1/2;
+    justify-self: end;
+  }
+
+  #awards strong {
+    grid-area: 1/1;
+  }
+
+  #awards .award span {
+    grid-column: 1/-1;
+  }
+
+  #awards b {
+    grid-column: 1/-1;
+    margin-top: 2px;
+  }
+
+  .activity div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .credentials {
+    grid-template-columns: 1fr;
+    gap: var(--profile-gap);
+  }
+}
+
+@media (max-width: 520px) {
+  .school {
+    --school-gutter: 18px;
+  }
+
+  .degree h3 span:before {
+    display: none;
+  }
+
+  #career .degree h3 {
+    gap: 4px 10px;
+  }
+
+  .degree p span {
+    display: block;
+  }
+
+  .degree p + p {
+    margin-top: 10px;
+  }
+
+  .degree p {
+    font-size: var(--note);
+  }
+
+  .scholarship strong {
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 380px) {
+  .tech-stack ul {
+    gap: 6px;
+  }
+
+  .tech-stack li {
+    gap: 6px;
+    padding: 7px 5px;
+  }
+
+  .tech-stack .brand-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .scholarship {
+    grid-template-columns: 1fr auto;
+    column-gap: 6px;
+  }
+
+  .scholarship strong {
+    grid-column: 1/-1;
+  }
+
+  .scholarship span {
+    grid-column: 1;
+  }
+
+  .scholarship svg {
+    display: none;
+  }
+
+  #career .degree h3 {
+    display: grid;
+  }
+
+  .grades div + div {
+    padding-left: 14px;
+  }
+}

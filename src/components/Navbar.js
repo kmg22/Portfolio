@@ -1,10 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Arrow } from "./Icons";
 import "./Navbar.css";
+import "./ProjectIndicator.css";
 
 const sections = [
   { id: "projects", label: "프로젝트" },
+  { id: "archive", label: "개발 방식" },
   { id: "career", label: "프로필" },
-  { id: "archive", label: "개발 기록" },
   { id: "contact", label: "연락처" },
 ];
 
@@ -93,7 +95,7 @@ function ProjectMenu({ children, links }) {
         {links.map(({ id, label }) => (
           <a key={id} href={"#" + id}>
             {label}
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7" /></svg>
+            <Arrow />
           </a>
         ))}
       </div>
@@ -105,6 +107,7 @@ export default function Navbar() {
   const header = useRef(null);
   const [links, setLinks] = useState([]);
   const [projects, setProjects] = useState([]);
+  const [reading, setReading] = useState();
   const [active, setActive] = useState("");
 
   useLayoutEffect(() => {
@@ -112,21 +115,37 @@ export default function Navbar() {
     const mounted = ({ id }) => document.getElementById(id);
     const visible = sections.filter(mounted);
     setLinks(visible);
-    setProjects(shortcuts.filter(mounted));
+    const featured = [];
+    const available = shortcuts.filter(mounted).map(link => {
+      const project = mounted(link);
+      const title = project.querySelector(".project-intro h2");
+      if (!title) return link;
+      featured.push(project);
+      return { ...link, title: title.textContent.trim(), logo: title.querySelector("img")?.src };
+    });
+    setProjects(available);
 
     const bar = header.current;
     function update() {
       const end = document.documentElement.scrollHeight - window.innerHeight;
       const y = Math.max(0, window.scrollY);
-      bar.style.setProperty("--progress", end > 0 ? Math.min(1, y / end) : 0);
+      const edge = bar.getBoundingClientRect().bottom;
+      // Anchor navigation can leave a fraction of a pixel below the header.
+      const start = edge + 1;
+      const project = featured.find(article => {
+        const { top, bottom } = article.getBoundingClientRect();
+        return top <= start && bottom > start;
+      });
       let current = "";
       for (const { id } of visible) {
-        if (document.getElementById(id).getBoundingClientRect().top <= bar.offsetHeight + 38) {
+        if (document.getElementById(id).getBoundingClientRect().top <= edge + 38) {
           current = id;
         }
       }
       if (end <= 1 && window.location.hash === "#contact") current = "contact";
       if (end > 1 && y >= end - 1) current = "contact";
+      bar.style.setProperty("--progress", end > 0 ? Math.min(1, y / end) : 0);
+      setReading(project?.id);
       setActive(current);
     }
     update();
@@ -147,6 +166,13 @@ export default function Navbar() {
     <header className="masthead" ref={header}>
       <div className="rail">
         <a className="name" href="#intro" aria-label="김민경, 처음으로">김민경</a>
+        <span className="project-indicator" aria-hidden="true">
+          {projects.map(({ id, title, logo }) => title && (
+            <span key={id} className={reading === id ? "is-current" : undefined}>
+              {logo && <img src={logo} alt="" />}{title}
+            </span>
+          ))}
+        </span>
         <nav aria-label="메인 메뉴">
           {links.map(({ id, label }) => {
             const link = (
