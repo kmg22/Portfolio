@@ -1,51 +1,23 @@
-import React, { useState, useEffect } from "react";
-import Preloader from "../src/components/Pre";
 import Navbar from "./components/Navbar";
-import Home from "./components/Home/Home";
-import About from "./components/Skills/About";
-import Story from "./components/Story/Story";
-import Projects from "./components/Projects/Projects";
+import Introduction from "./components/Introduction";
+import Projects, { allProjects, projects } from "./components/projects/Projects";
+import DevelopmentRecords from "./components/records/DevelopmentRecords";
+import Profile from "./components/profile/Profile";
 import Footer from "./components/Footer";
-import {
-  BrowserRouter as Router,
-  Route,
-  Routes,
-  Navigate
-} from "react-router-dom";
-import ScrollToTop from "./components/ScrollToTop";
-import "./style.css";
-import "./App.css";
-import "bootstrap/dist/css/bootstrap.min.css";
+import useScrollReveal from "./useScrollReveal";
 
-function App() {
-  const [load, upadateLoad] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      upadateLoad(false);
-    }, 1200);
-
-    return () => clearTimeout(timer);
-  }, []);
-
+export default function App() {
+  useScrollReveal();
   return (
-    <Router>
-      <Preloader load={load} />
-      <div className="App" id={load ? "no-scroll" : "scroll"}>
-        <Navbar />
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/story" element={<Story />} />
-          <Route path="/skills" element={<About />} />
-          <Route path="/project" element={<Projects />} />
-          <Route path="/about" element={<About />} />
-          <Route path="*" element={<Navigate to="/"/>} />
-        </Routes>
-        <Footer />
-      </div>
-    </Router>
+    <div id="intro">
+      <Navbar />
+      <main>
+        <Introduction projects={projects} />
+        <Projects />
+        <DevelopmentRecords />
+        <Profile projects={allProjects} />
+      </main>
+      <Footer />
+    </div>
   );
 }
-
-export default App;

@@ -1,0 +1,112 @@
+{
+  "techStack": [
+    { "icon": "java", "name": "Java" },
+    { "icon": "springboot", "name": "Spring Boot" },
+    { "icon": "postgresql", "name": "PostgreSQL" },
+    { "icon": "redis", "name": "Redis" },
+    { "icon": "rabbitmq", "name": "RabbitMQ" },
+    { "icon": "cloudflare", "name": "Cloudflare R2" },
+    { "icon": "docker", "name": "Docker" },
+    { "icon": "kubernetes", "name": "Kubernetes" },
+    { "icon": "aws", "name": "AWS EC2" },
+    { "icon": "terraform", "name": "Terraform" },
+    { "icon": "grafana", "name": "Grafana" },
+    { "icon": "githubactions", "name": "GitHub Actions" }
+  ],
+  "awards": [
+    {
+      "id": "tikitak",
+      "date": "2026.06",
+      "prize": "우수상",
+      "event": "KUSITMS 33기 밋업",
+      "project": "Tikitak"
+    },
+    {
+      "id": "lge",
+      "date": "2026.04",
+      "prize": "대상",
+      "event": "LG전자 × KUSITMS 기업협력 프로젝트",
+      "project": "LG닷컴 제품 탐색"
+    },
+    {
+      "id": "homeserver",
+      "date": "2026.01",
+      "prize": "최우수상",
+      "event": "숭실대학교 학습공동체",
+      "project": "홈서버"
+    },
+    {
+      "id": "checktime",
+      "date": "2025.11",
+      "prize": "장려상",
+      "event": "숭실대학교 IT 프로젝트 공모전",
+      "project": "CheckTime"
+    },
+    {
+      "id": "sign-language",
+      "date": "2023.08",
+      "prize": "금상",
+      "event": "숭실대학교 IT대학 소프트웨어 공모전",
+      "project": "수어 번역기"
+    }
+  ],
+  "activities": [
+    {
+      "date": "2026.08",
+      "name": "숭실대학교 연합 해커톤 UNITHON",
+      "role": "AI 프로젝트 관리 서비스 기획 및 백엔드 총괄",
+      "projects": {
+        "noboss": "NoBoss"
+      }
+    },
+    {
+      "date": "2026.02 – 2026.06",
+      "name": "한국대학생IT경영학회 KUSITMS 33기",
+      "role": "교육기획팀 운영진 · 기업협력 및 밋업 프로젝트 백엔드 파트 리더",
+      "projects": {
+        "tikitak": "Tikitak",
+        "lge": "LG전자"
+      }
+    },
+    {
+      "date": "2025.12 – 2026.01",
+      "name": "숭실대학교 × 이노그리드 Co-op 클라우드 트랙",
+      "role": "클라우드 인프라 구축 및 Kubernetes 기반 컨테이너 오케스트레이션 실습",
+      "projects": {}
+    },
+    {
+      "date": "2025.09 – 2025.12",
+      "name": "숭실대학교 학습공동체",
+      "role": "4인 스터디 주도 · 홈서버 기반 배포 자동화 실습",
+      "projects": {
+        "homeserver": "홈서버"
+      }
+    },
+    {
+      "date": "2025.04 – 2025.10",
+      "name": "관광데이터 활용 공모전",
+      "role": "팀장·백엔드 개발 · 인천 낚시 정보 서비스 출품",
+      "projects": {
+        "insea": "InSea"
+      }
+    },
+    {
+      "date": "2024.07 – 2025.06",
+      "name": "숭실대학교 이동통신·웹 보안 연구실 COMMSEC Lab",
+      "role": "학부연구생 · PHP 웹 애플리케이션 Fuzzing 연구 · 한국정보보호학회 하계학술대회(CISC-S’25) 논문 투고",
+      "projects": {}
+    },
+    {
+      "date": "2024.05 – 2024.07",
+      "name": "코드클럽 찾아가는 SW교육기부단",
+      "role": "초등학생 대상 블록 코딩 멘토",
+      "projects": {}
+    },
+    {
+      "date": "2022.08 – 2023.07",
+      "name": "숭실대학교 단과대학 학생회",
+      "role": "기획국 활동",
+      "projects": {}
+    }
+  ]
+}

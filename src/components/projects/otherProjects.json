@@ -1,0 +1,108 @@
+[
+  {
+    "id": "noboss",
+    "name": "NoBoss",
+    "title": "AI 프로젝트 관리 서비스",
+    "skills": [
+      "AI서비스기획",
+      "팀리더십"
+    ],
+    "role": "기획·백엔드 총괄 · 일정 변경 승인 API 설계",
+    "date": "2026.08",
+    "description": "숭실대 연합 해커톤 UNITHON에서 자연어로 업무 일정을 조정하는 기능을 개발했습니다. AI가 제안한 변경안을 따로 저장하고, 사용자가 승인한 뒤에만 실제 일정을 수정하도록 구현했습니다.",
+    "github": "https://github.com/SSU-UNITHON-2026/NoBoss-BE"
+  },
+  {
+    "id": "wadadak",
+    "name": "와다닥",
+    "title": "선착순 응모 서비스",
+    "skills": [
+      "순서보장",
+      "인프라설계",
+      "장애대응"
+    ],
+    "role": "백엔드·인프라 · 응모 순번 관리와 k3s 클러스터 구성",
+    "date": "2026.03 – 2026.06",
+    "description": "와다닥은 로그인 전에도 첫 클릭 순서대로 자리를 확보할 수 있는 선착순 응모 서비스입니다.\nRedis에 순번과 유효 시간을 저장해 기한 안에 인증한 경우에만 응모를 확정했습니다.\n미니 PC 두 대를 Tailscale VPN으로 연결해 하나의 k3s 클러스터를 구성했습니다.\n워커 노드에 장애가 발생하면 다른 노드에서 API Pod를 다시 실행할 수 있도록 설계했습니다."
+  },
+  {
+    "id": "llm-check",
+    "name": "LLM 패키지 검증",
+    "title": "LLM의 패키지 환각과 소프트웨어 공급망 보안",
+    "skills": [
+      "데이터분석",
+      "검증자동화"
+    ],
+    "role": "융합보안프로젝트 · 실험 설계·검증 자동화",
+    "date": "2025.09 – 2025.12",
+    "description": "LLM이 존재하지 않는 패키지를 추천할 때 발생하는 공급망 보안 위험을 연구했습니다.\n언어 모델 6종, 질문 유형 9개, 시스템 프롬프트 4종을 조합해 실험을 설계했습니다.\n모델이 추천한 패키지명을 npm 레지스트리와 자동으로 대조해 조건별 환각 발생률을 비교했습니다.",
+    "github": "https://github.com/llm-package-hallucination-detection/llm-package-hallucination-detection",
+    "image": "pipeline"
+  },
+  {
+    "id": "checktime",
+    "name": "CheckTime",
+    "title": "네트워크 지연을 반영한 서버 시간 측정 서비스",
+    "skills": [
+      "유사도검색",
+      "사용자경험개선"
+    ],
+    "role": "백엔드 · 사이트 검색 및 URL 오타 보정",
+    "date": "2025.03 – 2025.11",
+    "description": "CheckTime은 네트워크 지연을 반영해 웹사이트의 서버 시각을 알려주는 서비스입니다.\nNode.js와 PostgreSQL 기반의 사이트 검색을 맡았습니다.\n주소 일부만 입력해도 도메인 패턴으로 후보를 찾고, 문자열 유사도로 오타를 보정했습니다.",
+    "github": "https://github.com/The-CheckMate/CheckTime-BE"
+  },
+  {
+    "id": "insea",
+    "name": "InSea",
+    "title": "인천 낚시 정보 통합 서비스",
+    "skills": [
+      "데이터통합",
+      "장애대응"
+    ],
+    "role": "팀장·백엔드 · 관광·기상·해양 데이터 수집 및 표준화",
+    "date": "2025.04 – 2025.10",
+    "description": "InSea는 인천의 낚시터 위치와 지역별 날씨·수온·물때를 한눈에 보여주는 앱입니다.\n팀장 겸 백엔드 개발자로 참여해 여러 기관의 공공데이터를 하루 24회 수집하고 표준화했습니다.\n데이터센터 화재로 일부 API가 중단되자 대체 API로 전환했습니다.\n데이터 제공 기관이 바뀌어도 저장 코드를 재사용할 수 있도록 기관별 응답 변환 로직을 분리했습니다.",
+    "github": "https://github.com/The-CheckMate/InSea-BE"
+  },
+  {
+    "id": "v2x",
+    "name": "V2X",
+    "title": "긴급차량 진로 양보 시스템 시뮬레이션",
+    "skills": [
+      "기술융합",
+      "교통시뮬레이션"
+    ],
+    "role": "캡스톤디자인 · 주행 시나리오 설계 및 SUMO·Veins 연동",
+    "date": "2024년 2학기",
+    "description": "긴급차량의 접근을 주변 차량에 알려 진로 양보를 돕는 차량 간 통신 시스템을 시뮬레이션했습니다.\n잠실역에서 서울아산병원까지의 실제 도로망을 바탕으로 구급차 주행 시나리오를 설계했습니다.\nSUMO와 Veins를 연동해 접근 신호를 받은 주변 차량이 길을 비켜 주는 과정을 재현했습니다.",
+    "github": "https://github.com/ssuSW-Capstone-Emergency/V2X-SumoSimulation"
+  },
+  {
+    "id": "upc",
+    "name": "U.PC",
+    "title": "중고 컴퓨터 부품 통합 검색·추천 서비스",
+    "skills": [
+      "데이터모델링",
+      "검색API설계",
+      "협업필터링"
+    ],
+    "role": "팀장·백엔드 · 상품 데이터 수집, 검색 API 및 추천 기능 개발",
+    "date": "2024.03 – 2024.06",
+    "description": "U.PC는 여러 중고거래 플랫폼의 컴퓨터 부품을 한곳에서 검색하고 추천받는 서비스입니다.\n팀장과 백엔드 개발을 맡아 상품 정보를 표준화하고 Django와 MySQL로 통합 검색 API를 구현했습니다.\n사용자 기반 협업 필터링을 위해 검색어와 찜한 상품 정보를 TF-IDF로 벡터화했습니다.\nKNN으로 취향이 가장 비슷한 사용자를 찾아 해당 사용자의 찜 목록에서 상품을 추천했습니다.",
+    "github": "https://github.com/2024-SoftwareProject"
+  },
+  {
+    "id": "sign-language",
+    "name": "수어 번역기",
+    "title": "손동작을 텍스트로 변환하는 서비스",
+    "skills": [
+      "학습데이터구축",
+      "특징추출"
+    ],
+    "role": "기계학습 · 동작 데이터 수집·라벨링과 특징 추출",
+    "date": "2023.07",
+    "description": "카메라에 비친 손동작을 인식해 텍스트로 보여주는 번역 기능을 구현했습니다.\n학습 데이터 구축과 특징 추출을 맡아 약 80만 프레임의 수어 영상을 수집하고 라벨을 붙였습니다.\nMediaPipe로 손 관절의 각도와 거리, 손바닥과 손등의 방향을 추출해 LSTM 학습에 활용했습니다.",
+    "github": "https://github.com/kmg22/23Summer_SoftProject/"
+  }
+]

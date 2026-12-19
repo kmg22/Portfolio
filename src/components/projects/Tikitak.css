@@ -1,0 +1,662 @@
+#tikitak .project-mark {
+  transform: scale(1.23);
+}
+
+#architecture strong {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+:is(#architecture, #speed) p {
+  text-wrap: balance;
+}
+
+:is(#architecture, #speed) p > span {
+  display: block;
+}
+
+#consistency {
+  --visual-width: 52%;
+  --visual-max: 520px;
+}
+
+.blueprint {
+  padding: 18px;
+}
+
+.map {
+  display: grid;
+  grid-template-columns: 17% 18% 26% 14% 25%;
+  grid-template-rows: 44px 44px 10px auto auto auto;
+  align-items: stretch;
+  color: var(--accent-color);
+}
+
+.map > :is(.unit, .pipe) {
+  grid-row: 4;
+}
+
+.unit {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.unit div, .unit b, .unit small {
+  display: block;
+  text-align: center;
+}
+
+.unit > .brand-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.unit b {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 1px;
+}
+
+.map small {
+  font-size: 13px;
+  color: var(--sub);
+  line-height: 1.5;
+}
+
+.unit .pair, .postgres small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pair .brand-icon {
+  width: 23px;
+  height: 23px;
+}
+
+.postgres small .brand-icon {
+  width: 1em;
+  height: 1em;
+}
+
+.unit.host {
+  background: linear-gradient(130deg, #eff4ff, #f8fbff);
+  border: 1px solid #c6d6ef;
+  border-radius: 9px;
+  display: grid;
+  grid-template-columns: max-content;
+  gap: 6px;
+  justify-content: center;
+  padding: 10px 4px;
+}
+
+.host div {
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 6px;
+  color: #2b3647;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.host div .brand-icon {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+.internet .brand-icon {
+  width: 22px;
+  height: 18px;
+  margin: 0 auto 2px;
+}
+
+.pipe {
+  align-self: center;
+  position: relative;
+  margin: 0 10px;
+  color: #65738b;
+}
+
+.pipe small {
+  position: absolute;
+  left: -9px;
+  right: -9px;
+  bottom: 8px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.pipe span {
+  display: block;
+  border-top: 1.5px solid currentColor;
+}
+
+.pipe span:after, .trace:after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 1.6px 1.6px 0 0;
+  transform: translateY(42%) rotate(45deg);
+}
+
+.trace {
+  position: relative;
+  border: solid;
+  border-width: 1.5px 0 0 1.5px;
+  border-top-left-radius: 9px;
+  margin: 23px 8px 9px 0;
+}
+
+.trace:after {
+  top: 0;
+  bottom: auto;
+  transform: translateY(-58%) rotate(45deg);
+}
+
+.trace small {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 4px;
+  right: 0;
+  color: inherit;
+  text-align: center;
+  font-weight: 500;
+}
+
+.direct {
+  grid-area: 1/1/4/5;
+  margin-left: 11.333%;
+  margin-bottom: -17px;
+}
+
+.verify {
+  grid-area: 2/3/4/5;
+  margin-left: 32.5%;
+  color: #65738b;
+  border-style: dashed;
+}
+
+.map .r2 {
+  grid-area: 1/5/3/6;
+  gap: 4px;
+}
+
+/* The last deployment step sits directly below the home server. */
+
+.rollout {
+  grid-area: 5/3/6/4;
+  justify-self: center;
+  position: relative;
+  width: 0;
+  height: 36px;
+  margin-block: 9px;
+  color: #65738b;
+  border-left: 1.5px solid;
+}
+
+.rollout:before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: -5px;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(-45deg);
+}
+
+.rollout small {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: inherit;
+  white-space: nowrap;
+}
+
+.release {
+  grid-area: 6/1/7/4;
+  display: grid;
+  grid-template-columns: 19fr 16fr 26fr;
+  list-style: none;
+  color: var(--ink);
+}
+
+.release li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 2px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.release .brand-icon {
+  width: 22px;
+  height: 22px;
+  margin-bottom: 3px;
+}
+
+.release li + li:before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  transform: translate(-50%, -50%);
+  font-size: 18px;
+  color: #65738b;
+}
+
+.life {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  gap: 24px;
+  padding: 24px 16px;
+  margin-top: 22px;
+  background: #eaf0f8;
+  border-radius: 8px;
+}
+
+.life li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+}
+
+.life li + li:before {
+  content: "→";
+  font-size: 18px;
+  position: absolute;
+  top: 50%;
+  left: -12px;
+  transform: translate(-50%, -50%);
+  color: #768599;
+}
+
+.life code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  color: var(--accent-color);
+  letter-spacing: -.018em;
+  font-size: var(--body);
+  font-weight: 500;
+}
+
+.life span {
+  font-size: var(--note);
+  color: var(--sub);
+  text-align: center;
+}
+
+#consistency details :is(p, td, dd, li) {
+  text-wrap: balance;
+}
+
+#outbox p {
+  max-width: none;
+}
+
+#outbox summary + p {
+  margin-top: 0;
+}
+
+.steps {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+  color: var(--sub);
+  font: inherit;
+}
+
+.steps :is(th, td) {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  text-align: left;
+}
+
+.steps th {
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.steps th:first-child {
+  width: 1%;
+  padding-right: clamp(14px, 4vw, 42px);
+}
+
+.steps thead th {
+  padding-top: 0;
+  font-size: var(--note);
+  color: var(--muted);
+}
+
+#upload-lock .record-points {
+  gap: 18px;
+  --label-width: 4em;
+}
+
+#upload-lock ol {
+  padding-left: 1.4em;
+  list-style: decimal;
+}
+
+#upload-lock li + li {
+  margin-top: 8px;
+}
+
+#upload-lock small {
+  display: block;
+  margin-top: 6px;
+  font-size: var(--note);
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+@media (max-width: 1080px) {
+  #architecture {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .blueprint {
+    justify-self: center;
+  }
+}
+
+@media (max-width: 700px) {
+  .map {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .unit {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 3px 0;
+    gap: 12px;
+  }
+
+  .unit :is(b, small, div) {
+    text-align: left;
+  }
+
+  .unit b {
+    font-size: 16px;
+  }
+
+  .unit.host {
+    padding: 10px;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 8px;
+  }
+
+  .unit.host b {
+    grid-column: 1/-1;
+    font-size: 16px;
+  }
+
+  .unit.host div {
+    font-size: 14px;
+    gap: 6px;
+  }
+
+  .pair .brand-icon {
+    width: 22px;
+    height: 23px;
+  }
+
+  .unit > .brand-icon {
+    width: 30px;
+    height: 30px;
+    margin-inline: 12px;
+  }
+
+  .postgres small {
+    justify-content: flex-start;
+  }
+
+  .pipe.internet small {
+    display: flex;
+    align-items: center;
+    margin-left: 64px;
+    gap: 6px;
+  }
+
+  .pipe.internet .brand-icon {
+    margin: 0;
+  }
+
+  .pipe.internet {
+    height: 32px;
+  }
+
+  .mobile .pair {
+    justify-content: center;
+    width: 55px;
+  }
+
+  .map .verify small {
+    white-space: normal;
+  }
+
+  .unit small {
+    font-size: var(--note);
+  }
+
+  .pipe {
+    position: relative;
+    width: 100%;
+    height: 30px;
+    margin: 4px 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .pipe small {
+    position: static;
+    margin-left: 64px;
+    color: var(--muted);
+  }
+
+  .pipe small br {
+    display: none;
+  }
+
+  .pipe span {
+    position: absolute;
+    left: 29px;
+    top: 1px;
+    bottom: 3px;
+    border-left: 1.5px solid currentColor;
+    border-top: 0;
+  }
+
+  .pipe span:after {
+    right: -3px;
+    transform: rotate(135deg);
+  }
+
+  .r2 {
+    order: 6;
+    border-top: 1px solid var(--line);
+    padding: 10px 0 4px;
+    margin-top: 10px;
+  }
+
+  .trace {
+    order: 7;
+    display: block;
+    margin: 4px 0;
+    padding-left: 0;
+    border: none;
+  }
+
+  .trace small {
+    position: static;
+    text-align: left;
+    display: block;
+    font-size: var(--note);
+    line-height: 1.6;
+  }
+
+  .trace:after {
+    display: none;
+  }
+
+  .direct small:before {
+    content: "앱 → R2   ";
+    white-space: pre;
+    font-weight: 500;
+  }
+
+  .verify small:before {
+    content: "서버 → R2   ";
+    white-space: pre;
+    font-weight: 500;
+  }
+
+  .release {
+    order: 8;
+    grid-template-columns: 120px 90px 144px;
+    margin-top: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .rollout {
+    order: 9;
+    margin: 12px 0 0;
+    width: auto;
+    height: auto;
+    border: none;
+  }
+
+  .rollout:before {
+    display: none;
+  }
+
+  .rollout small {
+    position: static;
+    display: block;
+    transform: none;
+    font-size: var(--note);
+  }
+
+  .rollout small:before {
+    content: "홈서버 · ";
+  }
+
+  .life {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px 12px;
+  }
+
+  .life li {
+    display: grid;
+    grid-template-columns: 44% 1fr;
+    padding-left: 17px;
+  }
+
+  .life li + li:before {
+    content: "↓";
+    left: 3px;
+    top: -9px;
+    font-size: 14px;
+  }
+
+  .life li span {
+    text-align: left;
+  }
+}
+
+@media (max-width: 520px) {
+  .release {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .release li {
+    grid-template-columns: 55px 1fr;
+    justify-items: start;
+    gap: 0 9px;
+  }
+
+  .release .brand-icon {
+    grid-row: 1/3;
+    place-self: center;
+    margin: 0;
+    width: 26px;
+    height: 26px;
+  }
+
+  .release li + li:before {
+    content: "↓";
+    top: -8px;
+    left: 27px;
+    font-size: 14px;
+  }
+
+  .release b {
+    font-size: 15px;
+  }
+
+  .release small {
+    font-size: var(--note);
+  }
+}
+
+@media (max-width: 380px) {
+  .unit.host {
+    grid-template-columns: 1fr;
+  }
+
+  .blueprint {
+    padding-inline: 15px;
+  }
+
+  .life code {
+    font-size: var(--note);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .unit {
+    transition: opacity .44s ease-out var(--lag, 0s), transform .59s var(--ease) var(--lag, 0s);
+  }
+
+  .blueprint.reveal-pending .unit {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  .host {
+    --lag: .07s;
+  }
+
+  .postgres {
+    --lag: .13s;
+  }
+
+  .r2 {
+    --lag: .19s;
+  }
+}

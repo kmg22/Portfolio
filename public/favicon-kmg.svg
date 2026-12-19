@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="#1756BF">
+  <title>KMG</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      svg { fill: #8CBDFF }
+    }
+  </style>
+  <path d="M0 16h5.5v13L12 16h6L10 31l8.5 17H12L5.5 34v14H0Z"/>
+  <path d="M20 48V16h6l4.5 17L35 16h6v32h-5V28l-4 14h-3l-4-14v20Z"/>
+  <path d="M64 26h-5.5c0-3.6-1.5-5.3-4.5-5.3s-4.5 2-4.5 5.6v11.4c0 3.8 1.6 5.6 4.7 5.6 1.7 0 3.1-.5 4.3-1.4v-6.4H54V30h10v14.5c-2.5 2.6-5.9 4-10 4-6.6 0-10-3.9-10-10.8V26.3c0-6.9 3.6-10.8 10-10.8 6.5 0 10 3.8 10 10.5Z"/>
+</svg>
