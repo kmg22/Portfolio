@@ -26,7 +26,12 @@ test("Tikitak links to both technical details and shows the measured loading imp
   const project = container.querySelector("#tikitak");
   expect(container.querySelector(".directory a")).toHaveAttribute("href", "#tikitak");
   expect(project.querySelector(".facts")).toHaveTextContent("iOS · Android 출시");
-  expect(project.querySelector(".project-skills").children).toHaveLength(3);
+  expect(project.querySelector(".facts")).toHaveTextContent("KUSITMS 33기 밋업 우수상");
+  expect(project.querySelector("#consistency figcaption")).toHaveTextContent(/^피드 업로드 과정$/);
+  const skills = within(project).getByRole("list", { name: "주요 역량" });
+  expect(within(skills).getAllByRole("listitem").map(item => item.textContent)).toEqual([
+    "#아키텍처설계", "#분산저장소", "#성능개선",
+  ]);
   const benchmark = within(project.querySelector("#speed figure"));
   expect(benchmark.getByText("이미지 로딩 시간").parentElement).toHaveTextContent("89.52% 단축");
   expect(benchmark.getByText("이미지 전송량").parentElement).toHaveTextContent("98.64% 감소");
@@ -106,6 +111,16 @@ test("home server monitoring keeps external availability checks independent of t
   expect(map.querySelector(".monitor-external")).not.toHaveTextContent("RabbitMQ");
 });
 
+test("the Terraform viewer uses the original capture at native resolution", () => {
+  const { container } = render(<App />);
+  const record = container.querySelector("#terraform");
+  const image = record.querySelector(".view-proof img");
+  expect(image).toHaveAttribute("width", "1592");
+  expect(image).toHaveAttribute("height", "838");
+  expect(record.querySelector("dialog")).toHaveAttribute("data-zoom", "original");
+  expect(record.querySelector("dialog img").src).toBe(image.src);
+});
+
 test("other projects include the NoBoss repository, Wadadak cluster design and package hallucination study", () => {
   const { container } = render(<App />);
   const other = container.querySelector("#more-projects");
@@ -127,6 +142,14 @@ test("project descriptions introduce the service or simulation before the implem
   expect(introduction("upc")).toMatch(/컴퓨터 부품.*검색.*추천/);
   expect(container.querySelector("#upc p")).toHaveTextContent(/사용자 기반 협업 필터링.*TF-IDF.*KNN.*찜 목록/);
   expect(introduction("sign-language")).toMatch(/손동작.*텍스트.*번역/);
+});
+
+test("the testing record connects the research experience to the use of fixtures", () => {
+  const { container } = render(<App />);
+  fireEvent.click(screen.getByText("테스트"));
+  const intro = container.querySelector("#upload-tests[open] .record-body p");
+  expect(intro).toHaveTextContent(/학부연구생.*Fuzzing.*경곗값.*잘못된 입력/);
+  expect(intro).toHaveTextContent(/객체 생성 코드.*Fixture.*재사용/);
 });
 
 test("the profile lists qualifications and links awards and activities to available projects", () => {

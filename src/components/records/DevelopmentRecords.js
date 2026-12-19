@@ -61,6 +61,7 @@ export default function DevelopmentRecords() {
       </Record>
 
       <Record id="upload-tests" category="테스트" title="Fixture를 활용한 테스트 데이터 관리">
+        <p>학부연구생 때 Fuzzing을 연구한 경험을 바탕으로 API 테스트에 경곗값과 잘못된 입력을 포함했습니다.<br />테스트 케이스가 늘면서 반복되는 객체 생성 코드는 Fixture로 분리해 재사용했습니다.</p>
         <dl className="record-points">
           <div><dt>재사용성</dt><dd>객체 생성 로직과 기본값을 Fixture로 분리해 테스트 간 중복 최소화</dd></div>
           <div><dt>가독성</dt><dd>테스트의 입력 조건과 기대 결과가 한눈에 보이도록 준비 코드 간소화</dd></div>

@@ -68,7 +68,7 @@ function PhotoConsistency() {
           src={upload}
           width={1920}
           height={1080}
-          caption="Tikitak · 사진 업로드부터 피드 조회까지"
+          caption="피드 업로드 과정"
           alt="Tikitak 지도에서 사진을 추가하고, 업로드 검증을 거쳐 피드를 작성하고 조회하는 앱 화면 네 장"
         />
       </div>

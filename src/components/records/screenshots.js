@@ -3,7 +3,7 @@ import feature from "./images/tikitak-branch-104.png";
 import release from "./images/tikitak-branch-105.png";
 import grafana from "./images/tikitak-grafana.webp";
 import discord from "./images/tikitak-discord-alert.webp";
-import terraform from "./images/tikitak-terraform-runs.webp";
+import terraform from "./images/tikitak-terraform-runs.png";
 
 const screenshots = {
   api: {
@@ -44,8 +44,9 @@ const screenshots = {
   },
   terraform: {
     src: terraform,
-    width: 706,
-    height: 372,
+    width: 1592,
+    height: 838,
+    zoom: "original",
     caption: "Terraform 실행 이력",
     alt: "GitHub 커밋별 변경 계획과 실행 이력을 확인할 수 있는 Terraform 워크스페이스",
   },
