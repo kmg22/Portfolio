@@ -79,6 +79,33 @@ test("LG explains the delayed product display and the outcome of separating AI s
   expect(summary.querySelector("details")).toBeNull();
 });
 
+test("the home server links its port conflict case to the incident response record", () => {
+  const { container } = render(<App />);
+  const project = container.querySelector("#homeserver");
+  expect(project.querySelector(".project-skills")).toHaveTextContent("#도전");
+  expect(project).not.toHaveTextContent("Komodo");
+  expect(project.querySelector("#proxy-routing")).toHaveTextContent("80·443");
+  expect(project.querySelector(".port-trace")).toHaveTextContent(/백엔드.*로그.*인증서.*포트 점유/);
+  expect(project.querySelector(".proxy-routes")).toHaveTextContent(/NodePort.*Traefik/);
+
+  const link = within(project).getByRole("link", { name: /장애 대응/ });
+  const record = container.querySelector("#incident");
+  expect(link).toHaveAttribute("href", "#incident");
+  expect(record).not.toHaveAttribute("open");
+  fireEvent.click(link);
+  expect(record).toHaveAttribute("open");
+  expect(container.querySelectorAll("#archive details[open]")).toHaveLength(1);
+});
+
+test("home server monitoring keeps external availability checks independent of the AI analysis queue", () => {
+  const { container } = render(<App />);
+  const map = container.querySelector("#monitoring .monitor-map");
+  expect(map.querySelector(".monitor-internal")).toHaveTextContent(/Prometheus.*Alertmanager/);
+  expect(map.querySelector(".monitor-analysis")).toHaveTextContent(/이벤트 수신부.*RabbitMQ.*AI 에이전트.*Discord/);
+  expect(map.querySelector(".monitor-external")).toHaveTextContent(/Uptime.*Discord/);
+  expect(map.querySelector(".monitor-external")).not.toHaveTextContent("RabbitMQ");
+});
+
 test("the profile lists qualifications and links awards and activities to available projects", () => {
   render(<App />);
   const profile = within(screen.getByRole("region", { name: "프로필" }));
@@ -87,6 +114,7 @@ test("the profile lists qualifications and links awards and activities to availa
   expect(profile.getAllByRole("listitem")).toHaveLength(12);
   expect(profile.getAllByRole("link", { name: /Tikitak/ })).toHaveLength(2);
   expect(profile.getByRole("link", { name: /LG닷컴 제품 탐색/ })).toHaveAttribute("href", "#lge");
+  expect(profile.getAllByRole("link", { name: /홈서버/ })).toHaveLength(2);
 });
 
 test("the shortcuts follow mounted projects and close on Escape", () => {

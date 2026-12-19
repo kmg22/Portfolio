@@ -2,6 +2,8 @@ import Tikitak from "./Tikitak";
 import tikitakLogo from "./tikitak-logo.webp";
 import LgElectronics from "./LgElectronics";
 import lgLogo from "./lg-symbol.jpg";
+import HomeServer from "./HomeServer";
+import serverLogo from "./server.svg";
 import "./Projects.css";
 
 export const projects = [
@@ -36,6 +38,22 @@ export const projects = [
       수상: "기업협력 프로젝트\nBest of the Best Award (대상)",
     },
     Details: LgElectronics,
+  },
+  {
+    id: "homeserver",
+    name: "홈서버",
+    number: "03",
+    category: "서비스 인프라 구축·운영",
+    logo: serverLogo,
+    skills: ["인프라설계", "운영자동화", "도전"],
+    description: "클라우드 비용을 줄이고 인프라를 직접 운영하기 위해 구축한 홈서버.\n접속 장애를 계기로 요청 경로를 정비하고 초기 점검을 자동화했습니다.",
+    facts: {
+      기간: "2025.09 – 현재",
+      역할: "개인 서버 구축 및 운영",
+      활동: "4인 서버 스터디 주도",
+      수상: "숭실대학교 학습공동체 최우수상",
+    },
+    Details: HomeServer,
   },
 ];
 

@@ -1,0 +1,317 @@
+#homeserver :is(.abstract, .chapter p, .record-points dd, h3) {
+  text-wrap: balance;
+}
+
+#homeserver .abstract,
+#homeserver .chapter p {
+  max-width: none;
+}
+
+#homeserver :is(p, dd) > span {
+  display: block;
+}
+
+#homeserver .record-points {
+  --label-width: 6em;
+  gap: 20px;
+}
+
+#homeserver .port-trace,
+#homeserver .monitor-map ol {
+  --flow-gap: clamp(22px, 2.7cqw, 36px);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--flow-gap);
+  list-style: none;
+}
+
+#homeserver .port-trace {
+  padding: 16px 12px;
+  border-block: 1px solid var(--line);
+  background: #eef2f8;
+}
+
+#homeserver :is(.port-trace, .monitor-map) li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  line-height: 1.5;
+}
+
+#homeserver :is(.port-trace, .monitor-map) li + li::before {
+  position: absolute;
+  content: "→";
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--flow-gap);
+  text-align: center;
+  color: var(--flow-color, #627ca5);
+  font-size: 18px;
+}
+
+#homeserver :is(.port-trace, .monitor-map) b {
+  font-size: 15px;
+  color: var(--ink);
+  text-align: center;
+}
+
+#homeserver .port-trace span,
+#homeserver .monitor-map small {
+  font-size: var(--note);
+  color: var(--sub);
+  text-align: center;
+}
+
+@container (max-width: 870px) {
+  #homeserver .port-trace {
+    grid-auto-flow: row;
+    gap: 0;
+    padding: 4px clamp(7px, 5cqw - 9px, 16px);
+  }
+
+  #homeserver .port-trace li {
+    grid-template-columns: 1fr 24px 1fr;
+    align-items: center;
+    gap: 2px;
+    padding: 9px 0;
+  }
+
+  #homeserver .port-trace li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  #homeserver .port-trace li::before,
+  #homeserver .port-trace li + li::before {
+    position: static;
+    content: "→";
+    grid-area: 1 / 2;
+    width: auto;
+    transform: none;
+    color: #627ca5;
+    font-size: 16px;
+  }
+
+  #homeserver .port-trace b {
+    justify-self: start;
+    text-align: left;
+    font-size: var(--note);
+  }
+
+  #homeserver .port-trace span {
+    justify-self: end;
+    text-align: right;
+  }
+}
+
+#homeserver .resources a:first-child {
+  color: var(--accent-color);
+}
+
+#homeserver .proxy-routes {
+  --branch: clamp(26px, 4cqw, 54px);
+  --route-line: 1px solid #90a5c4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 24px;
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+#homeserver .proxy-routes > div {
+  display: grid;
+  justify-items: center;
+  padding: 10px 20px;
+  color: var(--accent-color);
+  background: #eef3fb;
+  border-radius: 6px;
+}
+
+#homeserver .proxy-routes small {
+  font-size: var(--note);
+  color: var(--sub);
+}
+
+#homeserver .proxy-routes ul {
+  position: relative;
+  margin-left: var(--branch);
+}
+
+#homeserver .proxy-routes ul::before {
+  content: "";
+  position: absolute;
+  inset: 25% auto 25% 0;
+  border-left: var(--route-line);
+}
+
+#homeserver .proxy-routes ul::after {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: var(--branch);
+  border-top: var(--route-line);
+}
+
+#homeserver .proxy-routes li {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+#homeserver .proxy-routes li::before {
+  content: "";
+  width: var(--branch);
+  margin-right: 12px;
+  border-top: var(--route-line);
+}
+
+#homeserver .proxy-routes li > span::after {
+  content: "→";
+  margin-inline: 14px;
+  color: #647da3;
+}
+
+#homeserver .monitor-map {
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  overflow: hidden;
+  padding: 0;
+}
+
+#homeserver .monitor-map > div {
+  padding: 22px clamp(16px, 2.6cqw, 30px);
+}
+
+#homeserver .monitor-map h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+#homeserver .monitor-internal h4 {
+  margin-bottom: 18px;
+}
+
+#homeserver .monitor-map b {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+#homeserver .monitor-map svg {
+  width: 24px;
+  height: 24px;
+  color: var(--accent-color);
+}
+
+#homeserver .monitor-external {
+  --accent-color: #286951;
+  --flow-color: #427962;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 33%;
+  align-items: center;
+  gap: 14px;
+  background: #f1f8f6;
+  border-top: 1px solid #d1e5dd;
+}
+
+#homeserver .monitor-external p {
+  margin-top: 5px;
+  font-size: var(--note);
+}
+
+@container (max-width: 960px) {
+  #homeserver .monitor-map ol {
+    --flow-gap: 20px;
+    grid-auto-flow: row;
+  }
+
+  #homeserver .monitor-map li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    min-height: 30px;
+    gap: 8px;
+  }
+
+  #homeserver .monitor-map li + li::before {
+    content: "↓";
+    top: auto;
+    bottom: 100%;
+    left: 0;
+    transform: none;
+    line-height: var(--flow-gap);
+    font-size: 15px;
+  }
+
+  #homeserver .monitor-map b {
+    display: flex;
+    align-items: center;
+    justify-self: start;
+    font-size: var(--note);
+    text-align: left;
+  }
+
+  #homeserver .monitor-map svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  #homeserver .monitor-map small {
+    justify-self: end;
+    text-align: right;
+  }
+
+  #homeserver .monitor-external {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 340px) {
+  #homeserver .monitor-map li {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 1px;
+  }
+
+  #homeserver .monitor-map small {
+    justify-self: start;
+    margin-left: 28px;
+  }
+}
+
+@container (max-width: 700px) {
+  #homeserver .proxy-routes {
+    --branch: 12px;
+    display: grid;
+    justify-content: stretch;
+    padding: clamp(8px, 3cqw, 14px);
+    font-size: var(--note);
+  }
+
+  #homeserver .proxy-routes ul::before {
+    top: 0;
+  }
+
+  #homeserver .proxy-routes ul::after {
+    display: none;
+  }
+
+  #homeserver .proxy-routes li::before {
+    margin-right: 6px;
+  }
+
+  #homeserver .proxy-routes li > span::after {
+    margin-inline: clamp(3px, 5cqw - 13px, 8px);
+  }
+}
